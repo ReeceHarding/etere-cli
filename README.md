@@ -8,6 +8,7 @@ The open source command line and MCP server of <a href="https://etereai.com">Ete
 <p align="center">
 <a href="https://www.npmjs.com/package/etere-cli"><img src="https://img.shields.io/npm/v/etere-cli" alt="npm version"></a>
 <a href="LICENSE"><img src="https://img.shields.io/npm/l/etere-cli" alt="MIT license"></a>
+<a href="https://glama.ai/mcp/servers/andreapianidev/etere-cli"><img src="https://glama.ai/mcp/servers/andreapianidev/etere-cli/badges/score.svg" alt="etere-cli on Glama"></a>
 <a href="https://etereai.com/mcp/"><img src="https://img.shields.io/badge/website-etereai.com-e8963a" alt="etereai.com"></a>
 </p>
 
@@ -92,6 +93,13 @@ For any other MCP client, run `npx -y etere-cli mcp` over stdio:
 ```json
 { "mcpServers": { "etere": { "command": "npx", "args": ["-y", "etere-cli", "mcp"] } } }
 ```
+
+## Where to find it
+
+[npm](https://www.npmjs.com/package/etere-cli), the
+[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.andreapianidev/etere) as
+`io.github.andreapianidev/etere`, and [Glama](https://glama.ai/mcp/servers/andreapianidev/etere-cli), where you can read
+what every tool does before you install anything.
 
 ## The command line
 
