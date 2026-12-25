@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { setTimeout as sleep } from 'node:timers/promises';
-import { Unreachable } from '../src/bench.js';
-import { HELP, Usage, run, tool } from '../src/commands.js';
-import { doctor } from '../src/doctor.js';
-import { clients, install, snippet } from '../src/install.js';
-import { serve } from '../src/mcp.js';
-import { print } from '../src/print.js';
-import { version } from '../src/version.js';
+import { Unreachable } from './src/bench.js';
+import { HELP, Usage, run, tool } from './src/commands.js';
+import { doctor } from './src/doctor.js';
+import { clients, install, snippet } from './src/install.js';
+import { serve } from './src/mcp.js';
+import { print } from './src/print.js';
+import { version } from './src/version.js';
 
 const EXIT = { bad_argument: 2, unknown_tool: 2, app_not_running: 3, access_denied: 3, app_too_old: 3, needs_confirmation_in_app: 4, module_not_purchased: 5 };
 

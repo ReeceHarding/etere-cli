@@ -8,7 +8,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const bin = fileURLToPath(new URL('../bin/etere.js', import.meta.url));
+const bin = fileURLToPath(new URL('../etere.js', import.meta.url));
 const read = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const dir = mkdtempSync(path.join(os.tmpdir(), 'etere-'));
 const socket = path.join(dir, 'b.sock');

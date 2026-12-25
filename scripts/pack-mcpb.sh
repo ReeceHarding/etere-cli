@@ -5,7 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-cp -R bin src etere-tools.json package.json README.md LICENSE "$stage/"
+cp -R etere.js src etere-tools.json package.json README.md LICENSE "$stage/"
 cp mcpb/manifest.json "$stage/manifest.json"
 mkdir -p dist
 npx -y @anthropic-ai/mcpb@2 pack "$stage" "$PWD/dist/etere.mcpb"

@@ -46,6 +46,27 @@ more than this README lists.
 
 ## Install in your assistant
 
+**Claude Code**, as a plugin with the radio tools and a skill that knows how to use them:
+
+```
+/plugin install etere --marketplace andreapianidev/etere-cli
+```
+
+**Codex**, as a plugin:
+
+```sh
+codex plugin marketplace add andreapianidev/etere-cli
+codex plugin add etere@etereai
+```
+
+**Gemini CLI**, as an extension:
+
+```sh
+gemini extensions install https://github.com/andreapianidev/etere-cli
+```
+
+**Any of these**, without a plugin:
+
 ```sh
 npx -y etere-cli mcp install claude-code
 npx -y etere-cli mcp install claude-desktop

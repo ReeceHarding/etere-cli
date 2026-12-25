@@ -1,0 +1,16 @@
+{
+  "name": "etereai",
+  "owner": {
+    "name": "Andrea Piani",
+    "url": "https://etereai.com"
+  },
+  "description": "Etere.AI, a shortwave and ham radio receiver for the Mac that your assistant can use.",
+  "plugins": [
+    {
+      "name": "etere",
+      "source": "./",
+      "description": "Listen to shortwave, ham radio and air band from Claude, through the Etere.AI app on your Mac: tune real receivers, find who is on the air, decode FT8, RTTY, CW and NAVTEX. Receive only.",
+      "category": "entertainment"
+    }
+  ]
+}

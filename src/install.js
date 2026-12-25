@@ -24,7 +24,7 @@ export function entry(client, { local = false } = {}) {
   const { dock, extra } = clients[client];
   let server = { command: 'npx', args: ['-y', 'etere-cli', 'mcp'] };
   if (local) {
-    server = { command: process.execPath, args: [fileURLToPath(new URL('../bin/etere.js', import.meta.url)), 'mcp'] };
+    server = { command: process.execPath, args: [fileURLToPath(new URL('../etere.js', import.meta.url)), 'mcp'] };
   } else if (dock) {
     const bin = path.dirname(process.execPath);
     if (existsSync(path.join(bin, 'npx'))) server = { ...server, command: path.join(bin, 'npx'), env: { PATH: `${bin}:/usr/bin:/bin` } };

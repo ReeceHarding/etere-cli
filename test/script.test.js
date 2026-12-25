@@ -10,7 +10,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../../Etere/Terminal/etere', import.meta.url));
-const bin = fileURLToPath(new URL('../bin/etere.js', import.meta.url));
+const bin = fileURLToPath(new URL('../etere.js', import.meta.url));
 const dir = mkdtempSync(path.join(os.tmpdir(), 'etere-zsh-'));
 // Relative: the container's full path under a temporary folder is too long for a Unix socket.
 const socket = './Library/Containers/com.andreapiani.etere/Data/etere.sock';

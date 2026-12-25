@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "etere": {
+      "command": "node",
+      "args": [
+        "./etere.js",
+        "mcp"
+      ],
+      "cwd": "."
+    }
+  }
+}

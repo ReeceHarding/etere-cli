@@ -1,0 +1,24 @@
+{
+  "name": "etere",
+  "version": "3.0.2",
+  "description": "Listen to shortwave, ham radio and air band from Codex, through the Etere.AI app on your Mac: tune real receivers, find who is on the air, decode FT8, RTTY, CW and NAVTEX. Receive only.",
+  "author": {
+    "name": "Andrea Piani",
+    "url": "https://etereai.com"
+  },
+  "homepage": "https://etereai.com/mcp/",
+  "repository": "https://github.com/andreapianidev/etere-cli",
+  "license": "MIT",
+  "keywords": [
+    "radio",
+    "sdr",
+    "shortwave",
+    "ham-radio",
+    "kiwisdr",
+    "openwebrx",
+    "ft8",
+    "macos"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json"
+}
