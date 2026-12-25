@@ -29,7 +29,7 @@ export const HELP = `etere: drive the Etere.AI radio open on this Mac (receive o
   tools | call <tool> [name=value]   everything an assistant can call
   doctor                             check app, bench and assistants
   mcp                                run the MCP server on stdio
-  mcp install <client> [--print]     claude-code claude-desktop codex gemini cursor vscode
+  mcp install <client> [--print]     claude-code claude-desktop codex gemini cursor vscode cline opencode
 
   --json                             machine readable output
   exit codes: 0 ok, 1 refused, 2 usage, 3 app unreachable, 4 needs SÌ in the app, 5 paid module

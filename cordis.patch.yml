@@ -1,0 +1,22 @@
+# Etere.AI for DeepSeek Harness: dsh plugin --profile <name> add etere-cli
+# One MCP server over stdio and one skill. Both paths come from the installed package, so nothing
+# depends on PATH. The tools reach the model as mcp__etere__<tool>.
+- insert:
+    - id: etere-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: etere
+        transport: stdio
+        command: node
+        args:
+          - !!js process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('etere-cli/etere.js')
+          - mcp
+        # Decoding FT8 or searching a band means listening for a while.
+        toolCallTimeoutMs: 180000
+        failOnStartupError: false
+    - id: etere-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: etere
+        includeDefaultRoots: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('etere-cli/package.json')), 'skills')

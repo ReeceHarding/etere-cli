@@ -10,6 +10,11 @@ import { isDeepStrictEqual } from 'node:util';
 const home = () => os.homedir();
 const support = (...parts) => path.join(home(), 'Library/Application Support', ...parts);
 
+const opencodeFile = () => {
+  const file = path.join(home(), '.config/opencode/opencode.json');
+  return existsSync(`${file}c`) ? `${file}c` : file;
+};
+
 export const clients = {
   'claude-code': { label: 'Claude Code', file: () => path.join(process.env.CLAUDE_CONFIG_DIR ?? home(), '.claude.json'), key: 'mcpServers' },
   // Apps opened from the Dock do not see the shell's PATH, where npx lives.
@@ -18,10 +23,12 @@ export const clients = {
   gemini: { label: 'Gemini CLI', file: () => path.join(home(), '.gemini/settings.json'), key: 'mcpServers' },
   cursor: { label: 'Cursor', file: () => path.join(home(), '.cursor/mcp.json'), key: 'mcpServers', dock: true },
   vscode: { label: 'VS Code', file: () => support('Code/User/mcp.json'), key: 'servers', extra: { type: 'stdio' } },
+  cline: { label: 'Cline', file: () => path.join(home(), '.cline/data/settings/cline_mcp_settings.json'), key: 'mcpServers', extra: { type: 'stdio' } },
+  opencode: { label: 'opencode', file: opencodeFile, key: 'mcp', shape: ({ command, args }) => ({ type: 'local', command: [command, ...args], enabled: true }) },
 };
 
 export function entry(client, { local = false } = {}) {
-  const { dock, extra } = clients[client];
+  const { dock, extra, shape } = clients[client];
   let server = { command: 'npx', args: ['-y', 'etere-cli', 'mcp'] };
   if (local) {
     server = { command: process.execPath, args: [fileURLToPath(new URL('../etere.js', import.meta.url)), 'mcp'] };
@@ -29,7 +36,7 @@ export function entry(client, { local = false } = {}) {
     const bin = path.dirname(process.execPath);
     if (existsSync(path.join(bin, 'npx'))) server = { ...server, command: path.join(bin, 'npx'), env: { PATH: `${bin}:/usr/bin:/bin` } };
   }
-  return { ...extra, ...server };
+  return shape ? shape(server) : { ...extra, ...server };
 }
 
 const tomlBlock = ({ command, args, env }) => [
@@ -124,7 +131,7 @@ export function install(client, options = {}) {
     // Claude Code rewrites its own file while running: its command is the safe way in.
     const own = client === 'claude-code' && onPath('claude');
     // `claude mcp add` stores extra fields of its own, such as type and an empty env.
-    const same = current && current.command === server.command && isDeepStrictEqual(current.args, server.args);
+    const same = current && isDeepStrictEqual(current.command, server.command) && isDeepStrictEqual(current.args, server.args);
     if (same) return { changed: false, file: target };
     if (own) {
       const backup = existsSync(target) ? `${target}.etere-backup-${new Date().toISOString().replace(/[:.]/g, '-')}` : null;

@@ -1,19 +1,21 @@
 {
   "name": "etere-cli",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "mcpName": "io.github.andreapianidev/etere",
   "description": "MCP server and command line for Etere.AI, the shortwave, ham radio and SDR receiver app for Mac. Lets Claude, Codex, Gemini, Cursor or your terminal tune KiwiSDR, OpenWebRX and other WebSDR receivers, decode FT8, RTTY and CW, and read broadcast schedules. Receive only.",
   "type": "module",
   "bin": { "etere": "etere.js", "etere-cli": "etere.js" },
-  "files": ["etere.js", "src", "etere-tools.json", "README.md", "LICENSE"],
+  "files": ["etere.js", "src", "skills", "assets", "cordis.patch.yml", "etere-tools.json", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "os": ["darwin"],
+  "icon": "assets/logo.png",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
   "scripts": { "test": "node --test" },
   "keywords": [
     "mcp", "mcp-server", "model-context-protocol", "claude", "claude-code", "codex", "gemini", "cursor",
     "etere", "radio", "sdr", "websdr", "kiwisdr", "openwebrx", "shortwave", "short-wave", "swl",
     "ham-radio", "hamradio", "amateur-radio", "ft8", "rtty", "cw", "navtex", "weather-fax", "satellite",
-    "propagation", "dx-cluster", "macos", "cli"
+    "propagation", "dx-cluster", "macos", "cli", "dsh", "dsh-plugin", "deepseek-harness"
   ],
   "author": "Andrea Piani",
   "license": "MIT",

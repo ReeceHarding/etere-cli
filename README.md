@@ -16,8 +16,8 @@ The open source command line and MCP server of <a href="https://etereai.com">Ete
 [Etere.AI](https://etereai.com) is a radio receiver for the Mac that looks and works like a transceiver on a desk. It
 listens through public web receivers all over the world (KiwiSDR, OpenWebRX, UberSDR, SpyServer): no antenna and no radio
 needed. This package lets something other than your hand turn its knobs: the `etere` command from a shell, or an
-[MCP](https://modelcontextprotocol.io) server for Claude Code, Claude Desktop, Codex, Gemini CLI, Cursor, VS Code and any
-other MCP client.
+[MCP](https://modelcontextprotocol.io) server for Claude Code, Claude Desktop, Codex, Gemini CLI, DeepSeek Harness, Cursor,
+VS Code, Cline, opencode and any other MCP client.
 
 > "Tune to the 40 m FT8 frequency, start the decoder and tell me who is calling CQ."
 >
@@ -65,6 +65,12 @@ codex plugin add etere@etereai
 gemini extensions install https://github.com/andreapianidev/etere-cli
 ```
 
+**DeepSeek Harness**, as a plugin (use the name of your profile):
+
+```sh
+dsh plugin --profile web add etere-cli
+```
+
 **Any of these**, without a plugin:
 
 ```sh
@@ -74,6 +80,8 @@ npx -y etere-cli mcp install codex
 npx -y etere-cli mcp install gemini
 npx -y etere-cli mcp install cursor
 npx -y etere-cli mcp install vscode
+npx -y etere-cli mcp install cline
+npx -y etere-cli mcp install opencode
 ```
 
 Then restart the assistant. The installer saves a copy of the file it changes, touches only its own `etere` entry and
