@@ -1,0 +1,167 @@
+{
+  "manifest_version": "0.3",
+  "name": "etere",
+  "display_name": "Etere.AI",
+  "version": "3.0.1",
+  "description": "Drive the Etere.AI radio receiver app on your Mac: tune, scan, decode, shortwave schedule. Receive only.",
+  "long_description": "Needs the Etere.AI app open on this Mac, with Settings > Terminal switched on. Etere.AI listens to shortwave and VHF/UHF through public web receivers and to internet voice networks. This extension cannot transmit, and joining a voice network asks you for confirmation in the app.",
+  "author": {
+    "name": "Andrea Piani",
+    "url": "https://etereai.com"
+  },
+  "homepage": "https://etereai.com",
+  "license": "MIT",
+  "keywords": [
+    "radio",
+    "sdr",
+    "shortwave",
+    "ham radio"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/etere.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/etere.js",
+        "mcp"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "get_state",
+      "description": "Radio state"
+    },
+    {
+      "name": "power",
+      "description": "Power on or off"
+    },
+    {
+      "name": "tune",
+      "description": "Tune"
+    },
+    {
+      "name": "set_mode",
+      "description": "Set mode or network"
+    },
+    {
+      "name": "set_volume",
+      "description": "Volume"
+    },
+    {
+      "name": "set_squelch",
+      "description": "Squelch"
+    },
+    {
+      "name": "set_filter",
+      "description": "IF filter"
+    },
+    {
+      "name": "search_stations",
+      "description": "Search stations"
+    },
+    {
+      "name": "go_to",
+      "description": "Go to a search result"
+    },
+    {
+      "name": "nearby_receivers",
+      "description": "Receivers near a point"
+    },
+    {
+      "name": "select_receiver",
+      "description": "Listen through a receiver"
+    },
+    {
+      "name": "start_scan",
+      "description": "Start scanning"
+    },
+    {
+      "name": "stop_scan",
+      "description": "Stop scanning"
+    },
+    {
+      "name": "next",
+      "description": "Next station"
+    },
+    {
+      "name": "set_decoder",
+      "description": "Decoder"
+    },
+    {
+      "name": "read_decodes",
+      "description": "Read decodes"
+    },
+    {
+      "name": "get_schedule",
+      "description": "Shortwave schedule"
+    },
+    {
+      "name": "listen_schedule",
+      "description": "Listen to a broadcast"
+    },
+    {
+      "name": "sweep_bands",
+      "description": "Sweep broadcast bands"
+    },
+    {
+      "name": "heard",
+      "description": "Heard so far"
+    },
+    {
+      "name": "propagation",
+      "description": "Propagation now"
+    },
+    {
+      "name": "spots",
+      "description": "Who is on the air"
+    },
+    {
+      "name": "hear_spot",
+      "description": "Listen to a spot"
+    },
+    {
+      "name": "satellites",
+      "description": "Satellite passes"
+    },
+    {
+      "name": "hear_satellite",
+      "description": "Listen to a satellite"
+    },
+    {
+      "name": "aircraft",
+      "description": "Aircraft around"
+    },
+    {
+      "name": "mount_module",
+      "description": "Rack unit"
+    },
+    {
+      "name": "save_memory",
+      "description": "Save a memory"
+    },
+    {
+      "name": "list_memories",
+      "description": "Memories"
+    },
+    {
+      "name": "lookup_callsign",
+      "description": "Callsign lookup"
+    },
+    {
+      "name": "send_dtmf",
+      "description": "AllStarLink DTMF"
+    }
+  ],
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

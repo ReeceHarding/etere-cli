@@ -1,0 +1,204 @@
+// The command line: English names first, the Italian ones of the app's own
+// `etere` script as aliases.
+import { setTimeout as sleep } from 'node:timers/promises';
+import { call, catalog, get, verdict } from './bench.js';
+
+export class Usage extends Error {}
+
+export const HELP = `etere: drive the Etere.AI radio open on this Mac (receive only)
+
+  state                              what the radio is doing
+  on | off                           power
+  tune <kHz> [usb|lsb|am|sam|fm|cw]  e.g. etere tune 7074 usb
+  mode <usb|...|hf|ham_net|poc>      demodulation or network selector
+  volume <0-100> | squelch <0-9> | filter <1-3>
+  receivers <kHz> [lat,lon] [n]      web receivers, nearest first
+  receiver <key>                     listen through one of them
+  search <words> | goto <id>         memories, receivers, reflectors, servers, nodes
+  scan [start|stop|next|prev|spectrum|steps] [down]
+  decode <cw|rtty|psk31|ft8|ft4|dsc|beacon|freedv|navtex|text|off>
+  decodes [n]                        what the decoders wrote
+  schedule [band] [--heard] [--language x] [--khz f] [--soon minutes]
+  listen <kHz> | sweep               a scheduled broadcast; find who has a carrier
+  heard [n] | heard yes|no           what was heard; only scheduled broadcasts with a carrier
+  memories [words] | save [name]
+  callsign [call] | dtmf <*3node>
+  module <name> [on|off|remove] | offer <name> | sheet [name]
+  ask ["question"]                   Etere's own operator AI (one Etere credit each)
+  watch [seconds]                    one line each time something changes
+  tools | call <tool> [name=value]   everything an assistant can call
+  doctor                             check app, bench and assistants
+  mcp                                run the MCP server on stdio
+  mcp install <client> [--print]     claude-code claude-desktop codex gemini cursor vscode
+
+  --json                             machine readable output
+  exit codes: 0 ok, 1 refused, 2 usage, 3 app unreachable, 4 needs SÌ in the app, 5 paid module
+
+Nomi italiani: stato, accendi, spegni, sintonizza, modo, filtro, ricevitori, ricevitore, cerca, vai,
+ferma/avanti (scan), decodifica, decodifiche, palinsesto, sentono, ascolta, scansiona, memorie, salva,
+nominativo, modulo, offri, pannello, operatore, segui, aiuto.
+Every yes/no takes yes, no, on, off, si, no.`;
+
+const ALIASES = {
+  stato: 'state', accendi: 'on', spegni: 'off', sintonizza: 'tune', modo: 'mode', filtro: 'filter',
+  ricevitori: 'receivers', ricevitore: 'receiver', cerca: 'search', vai: 'goto', decodifica: 'decode',
+  decodifiche: 'decodes', scansiona: 'sweep', memorie: 'memories', salva: 'save', nominativo: 'callsign',
+  modulo: 'module', unit: 'module', offri: 'offer', pannello: 'sheet', operatore: 'ask', operator: 'ask', segui: 'watch',
+  guide: 'palinsesto', next: 'next', avanti: 'next', indietro: 'prev',
+};
+
+const UNITS = { bobine: 'tape', palinsesto: 'schedule', memorie: 'memories', fax: 'meteofax' };
+
+const YES = ['si', 'sì', 'sí', 'yes', 'y', 'on', '1', 'true', 'acceso'];
+const NO = ['no', 'off', '0', 'false', 'spento'];
+
+/** A yes or no in Italian or English. Any other word is a mistake, never a "no". */
+const yesNo = (text) => {
+  const word = text.toLowerCase();
+  if (YES.includes(word)) return true;
+  if (NO.includes(word)) return false;
+  throw new Usage(`${text}? yes or no (si o no)`);
+};
+
+const number = (text, what) => {
+  const value = Number(String(text).replace(',', '.'));
+  if (text === undefined || !Number.isFinite(value)) throw new Usage(`${what}?`);
+  return value;
+};
+const optional = (text, what) => (text === undefined ? undefined : number(text, what));
+const word = (text, what) => {
+  if (!text) throw new Usage(`${what}?`);
+  return text;
+};
+const defined = (args) => Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined));
+
+export async function tool(name, args = {}) {
+  const found = (await catalog()).find((t) => t.name === name);
+  if (!found) return { ok: false, error: 'unknown_tool', message: `No tool named ${name}: see etere tools.` };
+  return call(found, defined(args));
+}
+
+/** A route of the app's script, for what is not a tool. */
+const route = async (path, params) => verdict(await get(path, params));
+
+function flags(words) {
+  const rest = [];
+  const out = {};
+  for (let i = 0; i < words.length; i += 1) {
+    if (!words[i].startsWith('--')) rest.push(words[i]);
+    else if (words[i] === '--heard') out.heard_only = true;
+    else if (words[i] === '--language') out.language = word(words[++i], 'language');
+    else if (words[i] === '--khz') out.freq_khz = number(words[++i], 'khz');
+    else if (words[i] === '--soon') out.soon_minutes = number(words[++i], 'minutes');
+    else throw new Usage(`unknown option ${words[i]}`);
+  }
+  return [rest, out];
+}
+
+async function scan([what = 'state', extra]) {
+  const direction = () => {
+    if (extra === undefined || ['up', 'su'].includes(extra)) return 'up';
+    if (['down', 'giu', 'giù'].includes(extra)) return 'down';
+    throw new Usage(`${extra}? up or down`);
+  };
+  switch (what) {
+    case 'state': case 'stato': return route('/scan');
+    case 'start': case 'avvia': return tool('start_scan', { direction: direction() });
+    case 'spectrum': case 'spettro': return tool('start_scan', { method: 'spectrum', direction: direction() });
+    case 'steps': case 'passi': return tool('start_scan', { method: 'steps', direction: direction() });
+    case 'stop': case 'ferma': return tool('stop_scan');
+    case 'next': case 'avanti': return tool('next');
+    case 'prev': case 'indietro': return tool('next', { direction: 'down' });
+    case 'lockout': case 'lo': return route('/scan', { do: 'lockout' });
+    case 'unlock': case 'sblocca': return route('/scan', { do: 'unlock', khz: number(extra, 'khz') });
+    case 'method': case 'metodo': return route('/scan', { method: { passi: 'steps', spettro: 'spectrum' }[extra] ?? word(extra, 'method') });
+    default: throw new Usage(`scan ${what}?`);
+  }
+}
+
+/** The operator console: the question goes in, its new lines come out. */
+async function ask(question) {
+  if (!question) return route('/operator');
+  const before = await route('/operator');
+  const sent = await route('/operator', { ask: question });
+  if (!sent.ok) return sent;
+  let now = sent;
+  for (let i = 0; i < 90 && now.busy; i += 1) {
+    await sleep(1000);
+    now = await route('/operator');
+  }
+  // The console keeps its last 40 lines: find ours from the end.
+  const from = now.lines.findLastIndex((l) => l.who === 'you' && l.text === question);
+  const lines = from >= 0 ? now.lines.slice(from + 1) : now.lines.slice(before.lines.length);
+  return { ok: true, note: "answered by Etere's OPER. console; a free-form question uses one Etere credit", credits_left: now.credits, waiting_for_yes: now.pending || null, lines };
+}
+
+export async function run(command, words) {
+  const name = ALIASES[command] ?? command;
+  const [first, second, third] = words;
+  switch (name) {
+    case 'state': return tool('get_state');
+    case 'on': return tool('power', { on: true });
+    case 'off': return tool('power', { on: false });
+    case 'tune': return tool('tune', { freq_khz: number(first, 'kHz'), mode: second?.toLowerCase() });
+    case 'mode': return tool('set_mode', { mode: word(first, 'mode').toLowerCase() });
+    case 'volume': return tool('set_volume', { percent: number(first, 'percent') });
+    case 'squelch': return tool('set_squelch', { s_units: number(first, 's-units') });
+    case 'filter': return tool('set_filter', { filter: number(first, 'filter') });
+    case 'receivers': {
+      const [latitude, longitude] = second?.split(',').map((v) => number(v, 'lat,lon')) ?? [];
+      return tool('nearby_receivers', { freq_khz: number(first, 'kHz'), latitude, longitude, limit: optional(third, 'n') });
+    }
+    case 'receiver': return tool('select_receiver', { key: word(first, 'key') });
+    case 'search': return tool('search_stations', { query: word(words.join(' '), 'words') });
+    case 'goto': return tool('go_to', { id: word(words.join(' '), 'id') });
+    case 'scan': return scan(words);
+    case 'next': return tool('next');
+    case 'prev': return tool('next', { direction: 'down' });
+    case 'decode': return tool('set_decoder', { decoder: word(first, 'decoder').toLowerCase() });
+    case 'decodes': return tool('read_decodes', { limit: optional(first, 'n') });
+    case 'schedule': {
+      const [rest, options] = flags(words);
+      return tool('get_schedule', { band: rest.join(' ') || undefined, ...options });
+    }
+    case 'listen': return tool('listen_schedule', { freq_khz: number(first, 'kHz') });
+    // The Italian three work on the rows of the PALINSESTO as the app shows them.
+    case 'palinsesto': return route('/guide', first ? { band: first } : {});
+    case 'sentono': return route('/guide', { heard: yesNo(first ?? 'yes') ? 1 : 0 });
+    case 'ascolta': return first === '--khz' ? route('/guide/listen', { khz: number(second, 'kHz') }) : route('/guide/listen', { row: number(first, 'row') });
+    case 'sweep': return tool('sweep_bands');
+    // `heard yes|no` filters the schedule as the app's script does; bare or with a count, the list.
+    case 'heard':
+      return first === undefined || /^\d{2,}$|^[2-9]$/.test(first)
+        ? tool('heard', { limit: optional(first, 'n') })
+        : route('/guide', { heard: yesNo(first) ? 1 : 0 });
+    case 'memories': return tool('list_memories', { query: words.join(' ') || undefined });
+    case 'save': return tool('save_memory', { name: words.join(' ') || undefined });
+    case 'callsign': return tool('lookup_callsign', { callsign: first });
+    case 'dtmf': return tool('send_dtmf', { digits: word(first, 'digits') });
+    case 'module': {
+      const unit = UNITS[first] ?? word(first, 'module');
+      const remove = ['remove', 'togli'].includes(second);
+      return tool('mount_module', { module: unit, on: remove || second === undefined ? undefined : yesNo(second), remove: remove || undefined });
+    }
+    case 'offer': return route('/offer', { name: first === 'meteofax' ? 'fax' : (UNITS[first] ?? word(first, 'module')) });
+    case 'sheet': return route('/sheet', first ? { name: first } : {});
+    case 'ask': return ask(words.join(' '));
+    case 'tools': return { ok: true, tools: (await catalog()).map((t) => ({ name: t.name, arguments: Object.keys(t.inputSchema.properties ?? {}).join(' ') })) };
+    case 'call': {
+      const found = (await catalog()).find((t) => t.name === first);
+      if (!found) throw new Usage('call <tool> name=value (see etere tools)');
+      const args = {};
+      for (const pair of words.slice(1)) {
+        const at = pair.indexOf('=');
+        if (at < 1) throw new Usage(`expected name=value, got ${pair}`);
+        const key = pair.slice(0, at);
+        const value = pair.slice(at + 1);
+        const type = found.inputSchema.properties?.[key]?.type;
+        args[key] = type === 'number' || type === 'integer' ? number(value, key) : type === 'boolean' ? yesNo(value) : value;
+      }
+      return call(found, args);
+    }
+    default: throw new Usage(`unknown command: ${command}`);
+  }
+}

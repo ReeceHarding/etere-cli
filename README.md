@@ -1,0 +1,146 @@
+<p align="center"><a href="https://etereai.com"><img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/icon.png" width="96" height="96" alt="Etere.AI icon"></a></p>
+
+<h1 align="center">etere-cli</h1>
+
+<p align="center"><b>Give your AI assistant, or your terminal, a shortwave radio.</b><br>
+The open source command line and MCP server of <a href="https://etereai.com">Etere.AI</a>.</p>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/etere-cli"><img src="https://img.shields.io/npm/v/etere-cli" alt="npm version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/npm/l/etere-cli" alt="MIT license"></a>
+<a href="https://etereai.com/mcp/"><img src="https://img.shields.io/badge/website-etereai.com-e8963a" alt="etereai.com"></a>
+</p>
+
+![Etere.AI on the Mac: amber display on 14.210 MHz, S-meter, tuning dial, spectrum and waterfall](https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/mac.webp)
+
+[Etere.AI](https://etereai.com) is a radio receiver for the Mac that looks and works like a transceiver on a desk. It
+listens through public web receivers all over the world (KiwiSDR, OpenWebRX, UberSDR, SpyServer): no antenna and no radio
+needed. This package lets something other than your hand turn its knobs: the `etere` command from a shell, or an
+[MCP](https://modelcontextprotocol.io) server for Claude Code, Claude Desktop, Codex, Gemini CLI, Cursor, VS Code and any
+other MCP client.
+
+> "Tune to the 40 m FT8 frequency, start the decoder and tell me who is calling CQ."
+>
+> "Which Italian shortwave broadcasts are on air right now? Play the one with the strongest signal."
+
+It is **receive only** from here: there is no push-to-talk, ever.
+
+## How it works
+
+```
+assistant ── MCP over stdio ──┐
+                              ├── etere-cli ── Unix socket ── Etere.AI ── web receivers
+terminal ──── etere command ──┘
+```
+
+The package has no dependencies and opens no network port. The app announces its own tools, so a newer Etere.AI can offer
+more than this README lists.
+
+## Requirements
+
+- A Mac with [Etere.AI](https://etereai.com) open
+- **Etere.AI 3.0 or later.** If the App Store still offers you an earlier version, 3.0 is on its way: until then almost
+  every command answers `app_too_old`
+- In the app: **Settings > Terminal** switched on (Impostazioni > Terminale)
+- Node.js 18 or later
+
+## Install in your assistant
+
+```sh
+npx -y etere-cli mcp install claude-code
+npx -y etere-cli mcp install claude-desktop
+npx -y etere-cli mcp install codex
+npx -y etere-cli mcp install gemini
+npx -y etere-cli mcp install cursor
+npx -y etere-cli mcp install vscode
+```
+
+Then restart the assistant. The installer saves a copy of the file it changes, touches only its own `etere` entry and
+does nothing if it is already there. To see the snippet without writing anything, add `--print`.
+
+For any other MCP client, run `npx -y etere-cli mcp` over stdio:
+
+```json
+{ "mcpServers": { "etere": { "command": "npx", "args": ["-y", "etere-cli", "mcp"] } } }
+```
+
+## The command line
+
+```sh
+npm install -g etere-cli
+```
+
+```sh
+etere doctor                      # is everything connected?
+etere on
+etere tune 7074 usb
+etere state
+etere decode ft8 && sleep 60 && etere decodes 20
+etere receivers 9635 50.1,8.7
+etere schedule "49 m" --language it
+etere scan start
+etere search canary
+etere heard
+etere ask "find me hams talking on 20 metres"
+```
+
+`--json` works everywhere. `etere help` lists every command; the Italian names of the app (`stato`, `sintonizza`,
+`ricevitori`, ...) work too.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | done |
+| 1 | the radio refused |
+| 2 | wrong usage |
+| 3 | the app does not answer |
+| 4 | waiting for your SÌ on the app's screen |
+| 5 | a paid unit of the app |
+
+## What an assistant can do
+
+`get_state`, `power`, `tune`, `set_mode`, `set_volume`, `set_squelch`, `set_filter`, `search_stations`, `go_to`,
+`nearby_receivers`, `select_receiver`, `start_scan`, `stop_scan`, `next`, `set_decoder`, `read_decodes`,
+`get_schedule`, `listen_schedule`, `sweep_bands`, `heard`, `propagation`, `spots`, `hear_spot`, `satellites`, `hear_satellite`, `aircraft`, `mount_module`, `save_memory`, `list_memories`,
+`lookup_callsign`, `send_dtmf`, plus whatever a newer version of the app announces.
+
+Every answer is structured: `{"ok": true, "freq_khz": 7074, "s_meter_db": -81, ...}` or
+`{"ok": false, "error": "..."}`.
+
+## Safety and privacy
+
+- **Receive only.** Nothing here keys a transmitter.
+- Joining a voice network (AllStarLink, M17, EchoLink, Mumble, Zello) or sending DTMF always waits for you to press
+  **SÌ** on the app's screen. An assistant cannot answer for you.
+- Paid units stay paid: asked for one you have not bought, the app opens its sheet and answers `module_not_purchased`.
+- Text received over the air (decodes, station names, RDS) is marked as untrusted data for the assistant.
+- The package talks to the app through a Unix socket inside the app's sandbox. No network port is opened. It has no
+  dependencies and sends nothing anywhere by itself.
+- `etere ask` goes through Etere's own operator AI and uses one Etere credit per question. Nothing else does: your
+  assistant uses its own model.
+
+## Troubleshooting
+
+`etere doctor` says what is missing. If macOS asks whether your terminal or assistant may "access data from other
+apps", allow it: the socket lives in Etere.AI's folder.
+
+## What is open source here
+
+Everything in this repository: the command, the MCP server, the installer for the assistants and the
+[list of tools](etere-tools.json), under the MIT license. The Etere.AI app itself is a separate commercial app and its
+source is not here.
+
+The code is developed next to the app and copied here at each release. Issues and pull requests are welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Etere.AI on other devices
+
+| iPhone Duo | Apple Watch | Android |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/iphone-duo.webp" height="260" alt="Etere.AI on the inner display of iPhone Duo"> | <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/apple-watch.webp" height="260" alt="Etere.AI on Apple Watch"> | <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/android.webp" height="260" alt="Etere.AI on an Android phone"> |
+| [With the iPhone app](https://etereai.com/iphone-duo/) | [With the iPhone app](https://etereai.com/apple-watch/) | [Coming soon](https://etereai.com/android/) |
+
+This package drives the Mac app only.
+
+## License
+
+[MIT](LICENSE), for this package only. Made by [Andrea Piani](https://www.andreapiani.com).
