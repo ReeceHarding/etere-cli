@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Unreachable } from './src/bench.js';
-import { HELP, Usage, run, tool } from './src/commands.js';
+import { HELP, Usage, completions, run, tool } from './src/commands.js';
 import { doctor } from './src/doctor.js';
 import { clients, install, snippet } from './src/install.js';
 import { serve } from './src/mcp.js';
@@ -57,6 +57,7 @@ function mcpInstall(args) {
 try {
   if (['help', 'aiuto'].includes(command) || words.some((w) => w === '-h' || w === '--help')) console.log(HELP);
   else if (command === '--version' || command === '-v') console.log(version);
+  else if (command === 'completions') console.log(completions(rest[0]));
   else if (command === 'mcp' && rest[0] === 'install') mcpInstall(rest.slice(1));
   else if (command === 'mcp') serve();
   else if (command === 'watch' || command === 'segui') await watch(Number(rest[0] ?? 30) || 30);
