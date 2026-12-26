@@ -363,7 +363,7 @@
      },
      "language": {
       "type": "string",
-      "description": "Language name or EiBi code"
+      "description": "Language name in the language of the app, e.g. Spanish; from Etere.AI 3.1.1 also in English whatever the app's language"
      },
      "freq_khz": {
       "type": "number",

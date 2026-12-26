@@ -55,7 +55,7 @@ function mcpInstall(args) {
 }
 
 try {
-  if (['help', 'aiuto', '-h', '--help'].includes(command)) console.log(HELP);
+  if (['help', 'aiuto'].includes(command) || words.some((w) => w === '-h' || w === '--help')) console.log(HELP);
   else if (command === '--version' || command === '-v') console.log(version);
   else if (command === 'mcp' && rest[0] === 'install') mcpInstall(rest.slice(1));
   else if (command === 'mcp') serve();

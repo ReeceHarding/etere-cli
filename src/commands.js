@@ -21,6 +21,13 @@ export const HELP = `etere: drive the Etere.AI radio open on this Mac (receive o
   schedule [band] [--heard] [--language x] [--khz f] [--soon minutes]
   listen <kHz> | sweep               a scheduled broadcast; find who has a carrier
   heard [n] | heard yes|no           what was heard; only scheduled broadcasts with a carrier
+  propagation                        which amateur bands are open now
+  spots [meters] [voice] [unheard] [--limit n]
+                                     who was just reported on the air; unheard: not in your logbook
+  spots hear <callsign>              listen to one of them
+  satellites [n] | satellites hear <name>
+                                     next passes; listen to one
+  aircraft [flight]                  aircraft in view
   memories [words] | save [name]
   callsign [call] | dtmf <*3node>
   module <name> [on|off|remove] | offer <name> | sheet [name]
@@ -36,7 +43,8 @@ export const HELP = `etere: drive the Etere.AI radio open on this Mac (receive o
 
 Nomi italiani: stato, accendi, spegni, sintonizza, modo, filtro, ricevitori, ricevitore, cerca, vai,
 ferma/avanti (scan), decodifica, decodifiche, palinsesto, sentono, ascolta, scansiona, memorie, salva,
-nominativo, modulo, offri, pannello, operatore, segui, aiuto.
+nominativo, modulo, offri, pannello, operatore, segui, propagazione, spot (voce, mai, ascolta),
+satelliti (ascolta), aerei, aiuto.
 Every yes/no takes yes, no, on, off, si, no.`;
 
 const ALIASES = {
@@ -44,10 +52,13 @@ const ALIASES = {
   ricevitori: 'receivers', ricevitore: 'receiver', cerca: 'search', vai: 'goto', decodifica: 'decode',
   decodifiche: 'decodes', scansiona: 'sweep', memorie: 'memories', salva: 'save', nominativo: 'callsign',
   modulo: 'module', unit: 'module', offri: 'offer', pannello: 'sheet', operatore: 'ask', operator: 'ask', segui: 'watch',
+  propagazione: 'propagation', spot: 'spots', satelliti: 'satellites', aerei: 'aircraft',
   guide: 'palinsesto', next: 'next', avanti: 'next', indietro: 'prev',
 };
 
 const UNITS = { bobine: 'tape', palinsesto: 'schedule', memorie: 'memories', fax: 'meteofax' };
+
+const HEAR = ['hear', 'ascolta'];
 
 const YES = ['si', 'sì', 'sí', 'yes', 'y', 'on', '1', 'true', 'acceso'];
 const NO = ['no', 'off', '0', 'false', 'spento'];
@@ -89,6 +100,7 @@ function flags(words) {
     else if (words[i] === '--heard') out.heard_only = true;
     else if (words[i] === '--language') out.language = word(words[++i], 'language');
     else if (words[i] === '--khz') out.freq_khz = number(words[++i], 'khz');
+    else if (words[i] === '--limit') out.limit = number(words[++i], 'limit');
     else if (words[i] === '--soon') out.soon_minutes = number(words[++i], 'minutes');
     else throw new Usage(`unknown option ${words[i]}`);
   }
@@ -172,6 +184,23 @@ export async function run(command, words) {
       return first === undefined || /^\d{2,}$|^[2-9]$/.test(first)
         ? tool('heard', { limit: optional(first, 'n') })
         : route('/guide', { heard: yesNo(first) ? 1 : 0 });
+    case 'propagation': return tool('propagation');
+    case 'spots': {
+      if (HEAR.includes(first)) return tool('hear_spot', { callsign: word(second, 'callsign') });
+      const [rest, { limit }] = flags(words);
+      const args = { limit };
+      for (const w of rest) {
+        if (['voice', 'voce'].includes(w)) args.voice_only = true;
+        else if (['unheard', 'mai'].includes(w)) args.not_in_log = true;
+        else args.band_meters = number(w.replace(/m$/i, ''), 'meters');
+      }
+      return tool('spots', args);
+    }
+    case 'satellites':
+      return HEAR.includes(first)
+        ? tool('hear_satellite', { satellite: word(words.slice(1).join(' '), 'name') })
+        : tool('satellites', { limit: optional(first, 'n') });
+    case 'aircraft': return tool('aircraft', { search: words.join(' ') || undefined });
     case 'memories': return tool('list_memories', { query: words.join(' ') || undefined });
     case 'save': return tool('save_memory', { name: words.join(' ') || undefined });
     case 'callsign': return tool('lookup_callsign', { callsign: first });

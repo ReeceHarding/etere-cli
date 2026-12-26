@@ -114,10 +114,12 @@ etere tune 7074 usb
 etere state
 etere decode ft8 && sleep 60 && etere decodes 20
 etere receivers 9635 50.1,8.7
-etere schedule "49 m" --language it
+etere schedule "49 m" --language Italian
 etere scan start
 etere search canary
 etere heard
+etere spots 20 voice               # who was just reported on 20 metres
+etere satellites 5                # the next five passes
 etere ask "find me hams talking on 20 metres"
 ```
 

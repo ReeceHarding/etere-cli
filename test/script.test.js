@@ -2,7 +2,7 @@
 // and in English, and neither takes an unknown word for a "no".
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -46,6 +46,9 @@ function etere(which, args) {
     child.stdin.end();
   });
 }
+
+// The app's script is not in the public repository: there only the package is tried.
+if (!existsSync(script)) delete runs.zsh;
 
 for (const which of Object.keys(runs)) {
   for (const command of ['heard', 'sentono']) {

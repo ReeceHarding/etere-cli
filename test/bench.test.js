@@ -1,7 +1,7 @@
 // The package against a stand-in for the app's bench on a real Unix socket.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -130,8 +130,10 @@ test('MCP, 2026-07-28 without a handshake', async () => {
   assert.equal(got.get(4).error.code, -32022);
 });
 
-test('the app answers every shipped tool', () => {
-  const swift = readFileSync(new URL('../../Etere/System/BenchTools.swift', import.meta.url), 'utf8');
+// Only next to the app's source, which is not in the public repository.
+const benchTools = new URL('../../Etere/System/BenchTools.swift', import.meta.url);
+test('the app answers every shipped tool', { skip: !existsSync(benchTools) }, () => {
+  const swift = readFileSync(benchTools, 'utf8');
   const missing = read('../etere-tools.json').tools.filter((t) => !t.path && !swift.includes(`"${t.name}"`));
   assert.deepEqual(missing.map((t) => t.name), []);
 });
