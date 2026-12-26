@@ -2,6 +2,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Unreachable } from './src/bench.js';
 import { HELP, Usage, completions, run, tool } from './src/commands.js';
+import { watchForCrashes } from './src/crash.js';
 import { doctor } from './src/doctor.js';
 import { clients, install, snippet } from './src/install.js';
 import { serve } from './src/mcp.js';
@@ -14,6 +15,8 @@ const argv = process.argv.slice(2);
 const json = argv.includes('--json');
 const words = argv.filter((a) => a !== '--json');
 const [command = 'help', ...rest] = words;
+// The command only: what follows it may be a name or a place.
+watchForCrashes(command);
 
 const show = (result) => {
   if (json) console.log(JSON.stringify(result, null, 2));
