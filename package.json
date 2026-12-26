@@ -17,7 +17,7 @@
     "ham-radio", "hamradio", "amateur-radio", "ft8", "rtty", "cw", "navtex", "weather-fax", "satellite",
     "propagation", "dx-cluster", "macos", "cli", "dsh", "dsh-plugin", "deepseek-harness"
   ],
-  "author": "Andrea Piani",
+  "author": "Etere.AI <info@etereai.com> (https://etereai.com)",
   "license": "MIT",
   "homepage": "https://etereai.com/mcp/",
   "repository": { "type": "git", "url": "git+https://github.com/andreapianidev/etere-cli.git" },

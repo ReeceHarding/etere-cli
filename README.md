@@ -180,4 +180,4 @@ This package drives the Mac app only.
 
 ## License
 
-[MIT](LICENSE), for this package only. Made by [Andrea Piani](https://www.andreapiani.com).
+[MIT](LICENSE), for this package only. Made by [Etere.AI](https://etereai.com).

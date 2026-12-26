@@ -142,7 +142,7 @@ test('one version everywhere', () => {
   assert.equal(server.name, mcpName);
   assert.equal(server.version, version);
   assert.equal(server.packages[0].version, version);
-  for (const file of ['mcpb/manifest', 'plugin', '.claude-plugin/plugin', '.codex-plugin/plugin', '.cursor-plugin/plugin', 'gemini-extension'])
+  for (const file of ['mcpb/manifest', 'plugin', 'openai/plugin', '.claude-plugin/plugin', '.codex-plugin/plugin', '.cursor-plugin/plugin', 'gemini-extension'])
     assert.equal(read(`../${file}.json`).version, version, file);
   assert.ok(server.description.length <= 100);
 });

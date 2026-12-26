@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "etere",
+  "version": "3.0.3",
+  "description": "Listen to shortwave, ham radio and air band through the Etere.AI app on your Mac: tune real receivers, find who is on the air, decode FT8, RTTY, CW and NAVTEX. Made for listening.",
+  "author": { "name": "Etere.AI", "url": "https://etereai.com" },
+  "homepage": "https://etereai.com/mcp/",
+  "repository": "https://github.com/andreapianidev/etere-cli",
+  "license": "MIT",
+  "keywords": ["radio", "sdr", "shortwave", "ham-radio", "kiwisdr", "openwebrx", "ft8", "macos"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Etere.AI",
+        "shortDescription": "Tune a real shortwave radio",
+        "longDescription": "Etere.AI turns your Mac into a shortwave, ham radio and air band receiver, using real receivers around the world. With this plugin you ask in plain words and the radio on your screen follows: tune a frequency, find who is broadcasting in a language, hear radio amateurs calling now, decode FT8, RTTY, CW and NAVTEX, look for satellite passes.\n\nIt needs a Mac with the Etere.AI app, version 3.0 or later, open and with Settings > Terminal switched on, and Node 18 or later. It works only on your computer: the commands go to the app through a local socket.\n\nIt is made for listening and keys no transmitter. Some modules of the app are paid; the plugin never buys anything.",
+        "developerName": "Etere.AI",
+        "category": "Productivity",
+        "capabilities": ["Tune real radio receivers", "Search broadcast schedules", "Decode FT8, RTTY, CW and NAVTEX"],
+        "websiteURL": "https://etereai.com/mcp/",
+        "supportURL": "https://etereai.com/support/",
+        "privacyPolicyURL": "https://etereai.com/privacy/",
+        "termsOfServiceURL": "https://etereai.com/terms/",
+        "defaultPrompt": [
+          "Find a shortwave station in Spanish I can hear now.",
+          "Tune 7074 kHz and tell me who is calling on FT8.",
+          "What is the radio listening to, and how strong is it?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": { "release_notes": "First release: tuning, schedules, scanning, receivers and decoders." }
+    }
+  }
+}

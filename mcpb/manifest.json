@@ -6,7 +6,7 @@
   "description": "Drive the Etere.AI radio receiver app on your Mac: tune, scan, decode, shortwave schedule. Receive only.",
   "long_description": "Needs the Etere.AI app open on this Mac, with Settings > Terminal switched on. Etere.AI listens to shortwave and VHF/UHF through public web receivers and to internet voice networks. This extension cannot transmit, and joining a voice network asks you for confirmation in the app.",
   "author": {
-    "name": "Andrea Piani",
+    "name": "Etere.AI",
     "url": "https://etereai.com"
   },
   "homepage": "https://etereai.com",
