@@ -5,7 +5,7 @@
   "description": "Shortwave, ham radio and SDR listening on your Mac: tune, decode, find who is on air. Receive only.",
   "version": "3.0.5",
   "websiteUrl": "https://etereai.com",
-  "repository": { "url": "https://github.com/andreapianidev/etere-cli", "source": "github" },
+  "repository": { "url": "https://github.com/etere-ai/etere-cli", "source": "github" },
   "packages": [
     {
       "registryType": "npm",

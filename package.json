@@ -20,6 +20,6 @@
   "author": "Etere.AI <info@etereai.com> (https://etereai.com)",
   "license": "MIT",
   "homepage": "https://etereai.com/mcp/",
-  "repository": { "type": "git", "url": "git+https://github.com/andreapianidev/etere-cli.git" },
-  "bugs": "https://github.com/andreapianidev/etere-cli/issues"
+  "repository": { "type": "git", "url": "git+https://github.com/etere-ai/etere-cli.git" },
+  "bugs": "https://github.com/etere-ai/etere-cli/issues"
 }

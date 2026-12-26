@@ -587,7 +587,8 @@
        "propagation",
        "spots",
        "satellites",
-       "traffic"
+       "traffic",
+       "radio"
       ]
      },
      "on": {

@@ -1,4 +1,4 @@
-<p align="center"><a href="https://etereai.com"><img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/icon.png" width="96" height="96" alt="Etere.AI icon"></a></p>
+<p align="center"><a href="https://etereai.com"><img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/icon.png" width="96" height="96" alt="Etere.AI icon"></a></p>
 
 <h1 align="center">etere-cli</h1>
 
@@ -12,7 +12,7 @@ The open source command line and MCP server of <a href="https://etereai.com">Ete
 <a href="https://etereai.com/mcp/"><img src="https://img.shields.io/badge/website-etereai.com-e8963a" alt="etereai.com"></a>
 </p>
 
-![Etere.AI on the Mac: amber display on 14.210 MHz, S-meter, tuning dial, spectrum and waterfall](https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/mac.webp)
+![Etere.AI on the Mac: amber display on 14.210 MHz, S-meter, tuning dial, spectrum and waterfall](https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/mac.webp)
 
 [Etere.AI](https://etereai.com) is a radio receiver for the Mac that looks and works like a transceiver on a desk. It
 listens through public web receivers all over the world (KiwiSDR, OpenWebRX, UberSDR, SpyServer): no antenna and no radio
@@ -50,20 +50,20 @@ more than this README lists.
 **Claude Code**, as a plugin with the radio tools and a skill that knows how to use them:
 
 ```
-/plugin install etere --marketplace andreapianidev/etere-cli
+/plugin install etere --marketplace etere-ai/etere-cli
 ```
 
 **Codex**, as a plugin:
 
 ```sh
-codex plugin marketplace add andreapianidev/etere-cli
+codex plugin marketplace add etere-ai/etere-cli
 codex plugin add etere@etereai
 ```
 
 **Gemini CLI**, as an extension:
 
 ```sh
-gemini extensions install https://github.com/andreapianidev/etere-cli
+gemini extensions install https://github.com/etere-ai/etere-cli
 ```
 
 **DeepSeek Harness**, as a plugin (use the name of your profile):
@@ -175,7 +175,7 @@ The code is developed next to the app and copied here at each release. Issues an
 
 | iPhone Duo | Apple Watch | Android |
 |---|---|---|
-| <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/iphone-duo.webp" height="260" alt="Etere.AI on the inner display of iPhone Duo"> | <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/apple-watch.webp" height="260" alt="Etere.AI on Apple Watch"> | <img src="https://raw.githubusercontent.com/andreapianidev/etere-cli/main/docs/android.webp" height="260" alt="Etere.AI on an Android phone"> |
+| <img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/iphone-duo.webp" height="260" alt="Etere.AI on the inner display of iPhone Duo"> | <img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/apple-watch.webp" height="260" alt="Etere.AI on Apple Watch"> | <img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/android.webp" height="260" alt="Etere.AI on an Android phone"> |
 | [With the iPhone app](https://etereai.com/iphone-duo/) | [With the iPhone app](https://etereai.com/apple-watch/) | [Coming soon](https://etereai.com/android/) |
 
 This package drives the Mac app only.
