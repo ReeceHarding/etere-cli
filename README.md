@@ -162,7 +162,8 @@ Every answer is structured: `{"ok": true, "freq_khz": 7074, "s_meter_db": -81, .
 - Paid units stay paid: asked for one you have not bought, the app opens its sheet and answers `module_not_purchased`.
 - Text received over the air (decodes, station names, RDS) is marked as untrusted data for the assistant.
 - The package talks to the app through a Unix socket inside the app's sandbox. No network port is opened. It has no
-  dependencies and sends nothing anywhere by itself.
+  dependencies and sends nothing anywhere by itself. If it crashes it prints a link to a GitHub issue already written:
+  you read it, and post it if you want.
 - `etere ask` goes through Etere's own operator AI and uses one Etere credit per question. Nothing else does: your
   assistant uses its own model.
 
