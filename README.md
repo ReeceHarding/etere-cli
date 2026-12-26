@@ -1,4 +1,4 @@
-<p align="center"><a href="https://etereai.com"><img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/icon.png" width="96" height="96" alt="Etere.AI icon"></a></p>
+<p align="center"><a href="https://etereai.com/mcp/"><img src="https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/banner.png" alt="A shortwave radio in your terminal, and in your AI assistant"></a></p>
 
 <h1 align="center">etere-cli</h1>
 
@@ -7,9 +7,18 @@ The open source command line and MCP server of <a href="https://etereai.com">Ete
 
 <p align="center">
 <a href="https://www.npmjs.com/package/etere-cli"><img src="https://img.shields.io/npm/v/etere-cli" alt="npm version"></a>
+<a href="https://github.com/etere-ai/etere-cli/actions/workflows/test.yml"><img src="https://github.com/etere-ai/etere-cli/actions/workflows/test.yml/badge.svg" alt="tests"></a>
 <a href="LICENSE"><img src="https://img.shields.io/npm/l/etere-cli" alt="MIT license"></a>
 <a href="https://glama.ai/mcp/servers/andreapianidev/etere-cli"><img src="https://glama.ai/mcp/servers/andreapianidev/etere-cli/badges/score.svg" alt="etere-cli on Glama"></a>
 <a href="https://etereai.com/mcp/"><img src="https://img.shields.io/badge/website-etereai.com-e8963a" alt="etereai.com"></a>
+</p>
+
+<p align="center">
+<a href="#install-in-your-assistant">Install</a> ·
+<a href="#the-command-line">Command line</a> ·
+<a href="#what-an-assistant-can-do">Tools</a> ·
+<a href="#safety-and-privacy">Safety</a> ·
+<a href="#contributing">Contributing</a>
 </p>
 
 ![Etere.AI on the Mac: amber display on 14.210 MHz, S-meter, tuning dial, spectrum and waterfall](https://raw.githubusercontent.com/etere-ai/etere-cli/main/docs/mac.webp)
@@ -168,8 +177,34 @@ Everything in this repository: the command, the MCP server, the installer for th
 [list of tools](etere-tools.json), under the MIT license. The Etere.AI app itself is a separate commercial app and its
 source is not here.
 
-The code is developed next to the app and copied here at each release. Issues and pull requests are welcome: see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+The code is developed next to the app and copied here at each release.
+
+## Contributing
+
+We are looking for people to build this with. There are no dependencies to install, and the tests need neither the app nor a
+radio:
+
+```sh
+git clone https://github.com/etere-ai/etere-cli
+cd etere-cli
+node --test
+```
+
+- **New here?** Take a [good first issue](https://github.com/etere-ai/etere-cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22):
+  each one says which file to open.
+- **Want something bigger?** Look at [help wanted](https://github.com/etere-ai/etere-cli/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+- **You own a receiver or a radio?** [Tell us how it behaves](https://github.com/etere-ai/hardware).
+
+| Where | What |
+|---|---|
+| `src/commands.js` | every command of the terminal, and `etere help` |
+| `src/mcp.js` | the MCP server |
+| `src/bench.js` | the socket that reaches the app |
+| `src/install.js` | writes the server into each assistant's settings |
+| `src/print.js` | how answers look to a person |
+| `src/doctor.js` | `etere doctor` |
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it is short, and it says what will not be merged.
 
 ## Etere.AI on other devices
 

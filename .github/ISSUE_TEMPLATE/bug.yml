@@ -1,0 +1,16 @@
+name: Something does not work
+description: The etere command or the MCP server.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What you typed or asked, and what happened }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes: { label: What etere doctor says, render: text }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, placeholder: "Etere.AI 3.1, macOS 27, Claude Code" }
+    validations: { required: true }

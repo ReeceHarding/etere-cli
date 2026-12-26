@@ -1,0 +1,8 @@
+name: An idea
+description: A command, an assistant, an answer that could read better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What you would like to do, description: "And what you do today instead." }
+    validations: { required: true }

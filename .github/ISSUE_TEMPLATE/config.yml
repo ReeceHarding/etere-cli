@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A receiver or a radio
+    url: https://github.com/etere-ai/hardware/issues/new/choose
+    about: Ask for a device, or tell us how a test went.
+  - name: Help with the Etere.AI app
+    url: https://etereai.com/support/
+    about: Purchases, settings, listening.
