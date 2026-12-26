@@ -8,6 +8,7 @@ const radioLine = (r) => [
   `link ${r.link}`,
   r.receiver || null,
   r.s_meter_db === null || r.s_meter_db === undefined ? 'S -' : `S ${r.s_meter_db} dBm`,
+  { voice: 'voice', silent: 'carrier, no sound', doubtful: 'faint sound' }[r.sound] ?? null,
   r.scanning ? (r.scan_holding ? 'scan: holding' : 'scanning') : null,
   r.decoder ? `decoder ${r.decoder}` : null,
   r.waiting_for_yes ? `waiting for SÌ: ${r.waiting_for_yes}` : null,
